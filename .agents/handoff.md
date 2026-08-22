@@ -23,6 +23,7 @@ _更新: 2026-08-22 19:10 / by: claude@MacBookAir / ブランチ: main_
 - 2026-08-22 by:claude@MacBookAir: git init（main）・初期コミット fc3fa64（13ファイル）。
 - 2026-08-22 by:user: gh CLI 導入・認証（パスワード認証廃止によるpush失敗を解決）。GitHub リポジトリ作成・push 完了、https://tsuji-y.github.io/ 公開確認済み。
 - 2026-08-22 by:claude@MacBookAir: ユーザー依頼で「実際に使用中の主要データセット」を神頼みへ追加（508389e）。選定根拠は research-repo-guide スキルの data カタログ（共有 data/ の54データセット）。追加: @unitedstates congress-legislators / PIPC Roll-Call DB / Center for Effective Lawmaking / Congressional Record 演説コーパス（Stanford）/ LobbyView / MapLight / DCinbox / CBO・GAO / DIME ＋新セクション「予算・連邦支出」（USAspending・House Disbursements）。全URL実地確認済み（CBO・GAOの403はボット対策で実在）。日英対称性を機械検証（41リンク・10セクション・37項目で順序まで一致）。
+- 2026-08-22 by:claude@MacBookAir: Explore によるローカル走査（~/Documents/研究・~/git）完了。直接証拠つきの追加候補3件（Brookings Vital Statistics・Congress.gov API・LegiScan）を第二弾として追加。日英対称を再検証（44リンク・10セクション・40項目で順序まで一致）。※走査で判明した注意: data_collect/scrape_PressRelease.R と agendas/codes/scrape_nyt.R に API キーが平文埋め込み（git 管理外だが rotation 推奨・ユーザーに報告済み）。
 
 ## 現状
 - 完了: サイト公開（https://tsuji-y.github.io/ ・表示確認済み）、gh 認証（以後 Claude が push 代行可能）、使用中データセットの神頼み追加（508389e）
