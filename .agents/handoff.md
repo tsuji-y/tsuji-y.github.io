@@ -1,5 +1,5 @@
 # Handoff: 個人ページ tsuji-y.github.io の構築
-_更新: 2026-08-22 18:20 / by: claude@MacBookAir / ブランチ: main_
+_更新: 2026-08-22 19:10 / by: claude@MacBookAir / ブランチ: main_
 
 ## 作業中クレーム
 - なし
@@ -21,17 +21,17 @@ _更新: 2026-08-22 18:20 / by: claude@MacBookAir / ブランチ: main_
 - 2026-08-22 by:claude@MacBookAir: reviewer（Sonnet）独立検証PASS — researchmap JSON との経歴突合で意味を変える誤りゼロ。外部リンク生存確認で真の404を2件検出。
 - 2026-08-22 by:claude@MacBookAir: 404の2件を修正（元 Google Sites 由来の切れリンク）: 土井先生のノート → https://shohei-doi.github.io/quant_polisci/（後継サイト・実地確認済み）／ProQuest Congressional Help → Wayback Machine 2024-07-24 スナップショット（本家消滅のためアーカイブ版と明記）。修正後の URL は到達確認済み。
 - 2026-08-22 by:claude@MacBookAir: git init（main）・初期コミット fc3fa64（13ファイル）。
+- 2026-08-22 by:user: gh CLI 導入・認証（パスワード認証廃止によるpush失敗を解決）。GitHub リポジトリ作成・push 完了、https://tsuji-y.github.io/ 公開確認済み。
+- 2026-08-22 by:claude@MacBookAir: ユーザー依頼で「実際に使用中の主要データセット」を神頼みへ追加（508389e）。選定根拠は research-repo-guide スキルの data カタログ（共有 data/ の54データセット）。追加: @unitedstates congress-legislators / PIPC Roll-Call DB / Center for Effective Lawmaking / Congressional Record 演説コーパス（Stanford）/ LobbyView / MapLight / DCinbox / CBO・GAO / DIME ＋新セクション「予算・連邦支出」（USAspending・House Disbursements）。全URL実地確認済み（CBO・GAOの403はボット対策で実在）。日英対称性を機械検証（41リンク・10セクション・37項目で順序まで一致）。
 
 ## 現状
-- 完了: サイト一式（日英8ページ＋404＋CSS＋README）、三重検証（coder 自己検証／本体プレビュー／reviewer 突合・リンク生存）、初期コミット
-- 残り: GitHub リポジトリ作成と push（ユーザー実行。gh CLI 未導入のため）→ Pages 公開確認
+- 完了: サイト公開（https://tsuji-y.github.io/ ・表示確認済み）、gh 認証（以後 Claude が push 代行可能）、使用中データセットの神頼み追加（508389e）
+- 進行中: Explore エージェントによるローカル研究ディレクトリ（~/Documents/研究・~/git）のデータセット証拠走査 — 追加候補が出れば第二弾を提案
 
 ## 次の一手
-- [ ] GitHub で `tsuji-y/tsuji-y.github.io`（Public・空）を作成し、`git remote add origin` → `git push -u origin main` → ユーザー
-- [ ] 公開後 https://tsuji-y.github.io/ の表示確認 → claude（次セッションで可）
+- [ ] Explore の結果を確認し、カタログ外の追加候補（あれば）をユーザーに提案 → claude
 - [ ] 任意: 顔写真を `/assets/photo.jpg` に配置（index.html / ja/index.html のコメントスロット参照）
 - [ ] 任意: CV PDF を `/assets/cv.pdf` に配置（cv/index.html / ja/cv/index.html のコメントスロット参照）
-- [ ] 任意: `brew install gh` + `gh auth login` すれば以後はリポジトリ操作を Claude が代行可能
 
 ## 申し送り（エージェント間）
 - なし
