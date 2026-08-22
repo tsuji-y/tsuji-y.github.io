@@ -1,0 +1,401 @@
+/* =========================================================================
+   tsuji-y.github.io — shared stylesheet
+   Restrained academic site. No JavaScript. Light/dark via prefers-color-scheme.
+   ========================================================================= */
+
+/* ---- Design tokens --------------------------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  /* fonts */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans-ja: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-serif);
+
+  /* spacing (8pt non-linear scale) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+
+  /* type scale */
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.2rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2.1rem;
+
+  --lh-body: 1.6;
+  --lh-body-ja: 1.85;
+  --lh-heading: 1.25;
+
+  --content-max: 42rem;
+  --radius-sm: 4px;
+
+  /* color — light (default) */
+  --c-bg: #faf9f6;
+  --c-surface: #f3f1ea;
+  --c-text: #1c1c1a;
+  --c-text-muted: #5c5b55;
+  --c-border: #e1ddd2;
+  --c-accent: #31456a;
+  --c-accent-hover: #24344f;
+  --c-callout-bg: #f3f0e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #17181b;
+    --c-surface: #1e2024;
+    --c-text: #e3e0d8;
+    --c-text-muted: #a9a79f;
+    --c-border: #33353a;
+    --c-accent: #9db3dd;
+    --c-accent-hover: #b7c8e4;
+    --c-callout-bg: #20242b;
+  }
+}
+
+/* ---- Reset / base ------------------------------------------------------ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+}
+
+html[lang="ja"] body {
+  font-family: var(--font-sans-ja);
+  line-height: var(--lh-body-ja);
+}
+
+html[lang="ja"] {
+  --font-heading: var(--font-sans-ja);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Layout -------------------------------------------------------- */
+
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding-block: var(--sp-4);
+}
+
+main {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--sp-12) var(--sp-4) var(--sp-24);
+}
+
+.site-footer {
+  border-top: 1px solid var(--c-border);
+  margin-top: var(--sp-16);
+}
+
+.site-footer .wrap {
+  padding-block: var(--sp-6);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.site-footer p {
+  margin: 0 0 var(--sp-2);
+}
+
+.site-footer p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Skip link ------------------------------------------------------ */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--c-accent);
+  color: var(--c-bg);
+  padding: var(--sp-2) var(--sp-4);
+  z-index: 10;
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-size: var(--fs-sm);
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---- Focus ------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Typography --------------------------------------------------- */
+
+.site-name, h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+  color: var(--c-text);
+}
+
+.site-name {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.site-name a {
+  color: var(--c-text);
+}
+
+h1 {
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  margin: 0 0 var(--sp-3);
+}
+
+h2 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  margin: var(--sp-12) 0 var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--c-border);
+}
+
+h3 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  margin: var(--sp-6) 0 var(--sp-1);
+}
+
+p {
+  margin: 0 0 var(--sp-4);
+}
+
+.lead {
+  font-size: var(--fs-lg);
+  color: var(--c-text-muted);
+  margin: 0 0 var(--sp-8);
+}
+
+.muted {
+  color: var(--c-text-muted);
+}
+
+.name-alt {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  color: var(--c-text-muted);
+  margin-inline-start: var(--sp-2);
+}
+
+ul, ol {
+  padding-left: 1.25em;
+  margin: 0 0 var(--sp-4);
+}
+
+main ul, main ol {
+  margin-bottom: var(--sp-6);
+}
+
+li {
+  margin-bottom: var(--sp-2);
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+.date {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* project entries (Research page) */
+
+.project {
+  margin-bottom: var(--sp-8);
+}
+
+.project:last-child {
+  margin-bottom: 0;
+}
+
+.project h3 {
+  margin-top: 0;
+}
+
+.project .funder {
+  margin-bottom: var(--sp-2);
+}
+
+.project p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Links ------------------------------------------------------------ */
+
+a {
+  color: var(--c-accent);
+  text-underline-offset: 0.15em;
+}
+
+main a, .site-footer .links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+main a:hover, main a:focus-visible,
+.site-footer .links a:hover, .site-footer .links a:focus-visible {
+  color: var(--c-accent-hover);
+}
+
+/* ---- Nav ------------------------------------------------------------ */
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  margin: 0;
+  padding-inline: var(--sp-2);
+}
+
+nav li:first-child {
+  padding-inline-start: 0;
+}
+
+nav li.lang-item {
+  margin-inline-start: var(--sp-2);
+  padding-inline-start: var(--sp-4);
+  border-left: 1px solid var(--c-border);
+}
+
+nav a {
+  color: var(--c-text);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+}
+
+nav a:hover, nav a:focus-visible {
+  color: var(--c-accent);
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+/* ---- Callout ---------------------------------------------------------- */
+
+.callout {
+  background: var(--c-callout-bg);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-4) var(--sp-5);
+  margin: 0 0 var(--sp-6);
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Hero / portrait slot (unused until a photo is added) ------------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.hero .identity {
+  min-width: 0;
+}
+
+.hero .identity :is(h1, .lead) {
+  margin-bottom: var(--sp-2);
+}
+
+.hero .identity .lead {
+  margin-bottom: 0;
+}
+
+.portrait {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@media (min-width: 560px) {
+  .hero {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: var(--sp-6);
+  }
+
+  .portrait {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+/* ---- Resources page ---------------------------------------------------- */
+
+.resources h2 {
+  margin-top: var(--sp-8);
+}
+
+.resources h2:first-of-type {
+  margin-top: var(--sp-12);
+}
