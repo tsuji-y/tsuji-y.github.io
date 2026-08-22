@@ -1,0 +1,47 @@
+# Handoff: 個人ページ tsuji-y.github.io の構築
+_更新: 2026-08-22 18:20 / by: claude@MacBookAir / ブランチ: main_
+
+## 作業中クレーム
+- なし
+
+## 分業マップ
+- claude: 全域（サイト実装・検証・git 初期化）
+- 共有（変更は要調整）: なし
+
+## 目的 / 指示
+- Google Sites（https://sites.google.com/view/yuki-tsujimura/home）と researchmap（https://researchmap.jp/tsujimura-yuki）の内容をもとに、GitHub Pages で個人ページを実装する。
+- ユーザー確定事項（2026-08-22）: リポジトリ名 `tsuji-y.github.io`（ユーザーページ方式）／素の HTML/CSS（ビルド不要）／英語メイン＋日本語版（`/` と `/ja/`）／旧作業場所だった Drive の `Research/` 消失は意図的な再編で対応不要。
+- 参考にする予定だった `ap_info_base`（Next.js 構成）は Drive 再編で参照不能になったため、より軽い素の HTML/CSS 構成を採用（ユーザー承認済み）。
+
+## 進捗ログ
+- 2026-08-22 by:claude@MacBookAir: researchmap API から全プロフィール取得（学位・研究歴5・報告7・研究費2・学会2・ORCID）。Google Sites 3ページ（home/research/kamidanomi）を逐語取得。神頼みページの全25リンクをURL付きで確保。
+- 2026-08-22 by:claude@MacBookAir: コンテンツ・デザイン仕様書を確定（scratchpad/site-spec.md、セッション限りの一時ファイル）。日英8ページ構成＋assets/style.css＋404。
+- 2026-08-22 by:claude@MacBookAir: coder（Sonnet）が実装完了。自己検証全PASS（内部リンク56件解決・仕様逐語122ブロック一致・axe違反0・320pxで横スクロールなし・ライト/ダーク目視確認）。
+- 2026-08-22 by:claude@MacBookAir: 本体プレビュー検証PASS（全9ページ: lang/title/h1・言語切替の相互対応・日英件数対称〈News4・報告7・CV12・リソース28リンク〉・ダークモード実表示目視）。
+- 2026-08-22 by:claude@MacBookAir: reviewer（Sonnet）独立検証PASS — researchmap JSON との経歴突合で意味を変える誤りゼロ。外部リンク生存確認で真の404を2件検出。
+- 2026-08-22 by:claude@MacBookAir: 404の2件を修正（元 Google Sites 由来の切れリンク）: 土井先生のノート → https://shohei-doi.github.io/quant_polisci/（後継サイト・実地確認済み）／ProQuest Congressional Help → Wayback Machine 2024-07-24 スナップショット（本家消滅のためアーカイブ版と明記）。修正後の URL は到達確認済み。
+- 2026-08-22 by:claude@MacBookAir: git init（main）・初期コミット fc3fa64（13ファイル）。
+
+## 現状
+- 完了: サイト一式（日英8ページ＋404＋CSS＋README）、三重検証（coder 自己検証／本体プレビュー／reviewer 突合・リンク生存）、初期コミット
+- 残り: GitHub リポジトリ作成と push（ユーザー実行。gh CLI 未導入のため）→ Pages 公開確認
+
+## 次の一手
+- [ ] GitHub で `tsuji-y/tsuji-y.github.io`（Public・空）を作成し、`git remote add origin` → `git push -u origin main` → ユーザー
+- [ ] 公開後 https://tsuji-y.github.io/ の表示確認 → claude（次セッションで可）
+- [ ] 任意: 顔写真を `/assets/photo.jpg` に配置（index.html / ja/index.html のコメントスロット参照）
+- [ ] 任意: CV PDF を `/assets/cv.pdf` に配置（cv/index.html / ja/cv/index.html のコメントスロット参照）
+- [ ] 任意: `brew install gh` + `gh auth login` すれば以後はリポジトリ操作を Claude が代行可能
+
+## 申し送り（エージェント間）
+- なし
+
+## 注意・決定事項
+- 掲載内容は researchmap（2026-04 更新）を正とする。Google Sites は「D1」表記など古い。
+- 論文業績は未登録のため Publications 欄は置いていない（報告は Conference presentations として記載）。
+- メールは spam 対策で `[at]` 表記・mailto なし。
+- SPRING GX は研究歴では 2023-04〜2024-08、研究課題としては 2023〜2026 年度と researchmap 上で期間が異なるが、本人登録どおり転記（サイトもこれに従う）。
+- KAKENHI（JP25KJ0949）の「Principal Investigator」表記: researchmap の JSON に role フィールドの明記はないが、特別研究員奨励費は制度上本人が代表者のため正確（reviewer 指摘の記録）。
+- EN CV の「Ph.D. program 2023–present」は修士取得 2023-03 からの進学時期で、researchmap の affiliations に開始日の登録はない（日英とも同じ扱いで一貫）。
+- このリポジトリは公開前提。`.agents/handoff.md` も push すると公開される — 非公開にしたい場合は push 前に `.gitignore` に `.agents/` を追加して `git rm -r --cached .agents` すること。
+- 旧 `~/git/MyPage`（2023年の Bootstrap テンプレート試作・git 未管理）は流用しない。
