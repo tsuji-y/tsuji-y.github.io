@@ -26,6 +26,8 @@ README.md
 
 HTML ファイルを直接編集し、`git commit` → `git push` すれば GitHub Pages に反映される（ビルドコマンドは不要）。内部リンクはすべてルート絶対パス（`/research/` など）で書かれているため、サイトはドメイン直下に配置する前提。
 
+ページを増減したときは `sitemap.xml` も更新すること（各ページの `<head>` にある canonical / hreflang タグも新ページに合わせて追加する）。`googled*.html` は Google Search Console の所有権確認ファイルなので削除しない。
+
 ## ローカルでの確認方法
 
 リポジトリのルートで以下を実行する。
