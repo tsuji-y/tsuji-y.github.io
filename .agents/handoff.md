@@ -1,5 +1,5 @@
 # Handoff: 個人ページ tsuji-y.github.io の構築
-_更新: 2026-08-23 / by: claude@MacBookAir / ブランチ: main_
+_更新: 2026-12-05 / by: claude@mac-mini / ブランチ: main_
 
 ## 作業中クレーム
 - なし
@@ -26,6 +26,7 @@ _更新: 2026-08-23 / by: claude@MacBookAir / ブランチ: main_
 - 2026-08-22 by:claude@MacBookAir: Explore によるローカル走査（~/Documents/研究・~/git）完了。直接証拠つきの追加候補3件（Brookings Vital Statistics・Congress.gov API・LegiScan）を第二弾として追加。日英対称を再検証（44リンク・10セクション・40項目で順序まで一致）。※走査で判明した注意: data_collect/scrape_PressRelease.R と agendas/codes/scrape_nyt.R に API キーが平文埋め込み（git 管理外だが rotation 推奨・ユーザーに報告済み）。
 
 - 2026-08-23 by:claude@MacBookAir: 検索インデックス対応一式を実装。Search Console 所有権確認ファイル（googled2266f1ad4a65e8e.html）・sitemap.xml（8ページ・hreflang alternates 付き）・robots.txt・全8ページに canonical + hreflang 相互タグ・日英ホームに JSON-LD（schema.org Person、researchmap/ORCID/GitHub/ResearchGate への sameAs）。canonical=og:url の一致と JSON-LD の妥当性を機械検証済み。残るユーザー操作: Search Console で「確認」→ sitemap.xml 送信 → URL 検査でインデックス登録リクエスト、および researchmap 等のプロフィールに新サイト URL を掲載。
+- 2026-12-05 by:claude@mac-mini: 研究ページ（日英）に「データとツール」節を追加し、米国大統領文書エクスプローラ（`/presidential-documents/`。別の公開リポジトリ tsuji-y/presidential-documents の Pages）へリンクした（7bd40ae）。フッターの最終更新を 2026年12月に。
 
 ## 現状
 - 完了: サイト公開（https://tsuji-y.github.io/ ・表示確認済み）、gh 認証（以後 Claude が push 代行可能）、使用中データセットの神頼み追加（508389e）
