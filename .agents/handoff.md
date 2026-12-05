@@ -27,13 +27,13 @@ _更新: 2026-12-05 / by: claude@mac-mini / ブランチ: main_
 
 - 2026-08-23 by:claude@MacBookAir: 検索インデックス対応一式を実装。Search Console 所有権確認ファイル（googled2266f1ad4a65e8e.html）・sitemap.xml（8ページ・hreflang alternates 付き）・robots.txt・全8ページに canonical + hreflang 相互タグ・日英ホームに JSON-LD（schema.org Person、researchmap/ORCID/GitHub/ResearchGate への sameAs）。canonical=og:url の一致と JSON-LD の妥当性を機械検証済み。残るユーザー操作: Search Console で「確認」→ sitemap.xml 送信 → URL 検査でインデックス登録リクエスト、および researchmap 等のプロフィールに新サイト URL を掲載。
 - 2026-12-05 by:claude@mac-mini: 研究ページ（日英）に「データとツール」節を追加し、米国大統領文書エクスプローラ（`/presidential-documents/`。別の公開リポジトリ tsuji-y/presidential-documents の Pages）へリンクした（7bd40ae）。フッターの最終更新を 2026年12月に。
+- 2026-12-05 by:claude@mac-mini: ユーザー依頼で、トップ（日英）の「Looking for／探しもの」欄（1960年代の米国新聞のテキストデータの情報募集）を削除（88bb8f4）。公開サイトで日英とも欄が消え、フッターが 2026年12月になったことを確認済み（Pages デプロイ成功・キャッシュ回避なしの URL でも反映）。
 
 ## 現状
-- 完了: サイト公開（https://tsuji-y.github.io/ ・表示確認済み）、gh 認証（以後 Claude が push 代行可能）、使用中データセットの神頼み追加（508389e）
-- 進行中: Explore エージェントによるローカル研究ディレクトリ（~/Documents/研究・~/git）のデータセット証拠走査 — 追加候補が出れば第二弾を提案
+- サイトは公開・運用中（https://tsuji-y.github.io/）。進行中の作業なし。
 
 ## 次の一手
-- [ ] Explore の結果を確認し、カタログ外の追加候補（あれば）をユーザーに提案 → claude
+- [x] Explore の結果を確認し、カタログ外の追加候補（あれば）をユーザーに提案 → claude（第二弾として 64c4940 で追加済み）
 - [ ] 任意: 顔写真を `/assets/photo.jpg` に配置（index.html / ja/index.html のコメントスロット参照）
 - [ ] 任意: CV PDF を `/assets/cv.pdf` に配置（cv/index.html / ja/cv/index.html のコメントスロット参照）
 
@@ -49,3 +49,5 @@ _更新: 2026-12-05 / by: claude@mac-mini / ブランチ: main_
 - EN CV の「Ph.D. program 2023–present」は修士取得 2023-03 からの進学時期で、researchmap の affiliations に開始日の登録はない（日英とも同じ扱いで一貫）。
 - このリポジトリは公開前提。`.agents/handoff.md` も push すると公開される — 非公開にしたい場合は push 前に `.gitignore` に `.agents/` を追加して `git rm -r --cached .agents` すること。
 - 旧 `~/git/MyPage`（2023年の Bootstrap テンプレート試作・git 未管理）は流用しない。
+- push は gh 認証済みで Claude が代行できる（MacBookAir で 2026-08-22 設定、Mac mini でも 2026-12-05 に push 成功）。
+- 同じ作業フォルダを複数の Claude セッションが同時に触ることがある（2026-12-05 に実例）。コミットは対象ファイルを名指しで add し、`git add -A` は使わない。
